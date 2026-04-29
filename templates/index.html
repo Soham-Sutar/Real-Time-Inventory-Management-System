@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Inventory Dashboard</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📊 Real-Time Inventory Dashboard</h1>
+    <!-- ✅ Sales Entry Section -->
+    <button class="btn" onclick="window.location.href='/sales_entry'">Go to Sales Entry</button>
+  </header>
+
+  <main>
+    <!-- KPI Section -->
+    <section class="kpis">
+      <div class="card">
+        <div class="kpi-label">Total Revenue</div>
+        <div id="kpi-revenue" class="kpi-value">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Total Quantity</div>
+        <div id="kpi-qty" class="kpi-value">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Products</div>
+        <div id="kpi-products" class="kpi-value">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Stores</div>
+        <div id="kpi-stores" class="kpi-value">—</div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts">
+      <div class="card">
+        <h2>Daily Sales</h2>
+        <canvas id="salesChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Top Products by Revenue</h2>
+        <canvas id="topProductsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Inventory & Reorder Section -->
+    <section class="tables">
+      <div class="card">
+        <h2>Inventory Health</h2>
+        <table id="inventoryTable">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Available</th>
+              <th>Reorder Level</th>
+              <th>Status</th>
+              <th>Supplier</th>
+              <th>Lead Time (days)</th>
+              <th>MOQ</th>
+              <th>Contact</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Reorder Suggestions</h2>
+        <table id="reorderTable">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Available</th>
+              <th>Reorder Level</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+   
+
+
+<script>
+async function loadSuppliersAndProducts() {
+  let response = await fetch("/api/inventory"); 
+  let inventory = await response.json();
+
+  // Collect unique stores (suppliers act as stores here)
+  let storeSelect = document.getElementById("salesStore");
+  let productSelect = document.getElementById("salesProduct");
+  storeSelect.innerHTML = "";
+  productSelect.innerHTML = "";
+
+  // Collect unique stores (suppliers act as stores here)
+let stores = [...new Map(inventory.map(i => [i.supplier_id, i.supplier_name])).entries()];
+
+// Populate store dropdown
+stores.forEach(([id, name]) => {
+  let opt = document.createElement("option");
+  opt.value = id;              // ✅ store supplier_id as value
+  opt.textContent = `${name} (${id})`; // show supplier name + id
+  storeSelect.appendChild(opt);
+});
+
+
+  // When store changes, update product dropdown
+  storeSelect.addEventListener("change", () => {
+  let selectedStoreId = storeSelect.value;
+  productSelect.innerHTML = "";
+  inventory.filter(i => i.supplier_id === selectedStoreId)
+           .forEach(item => {
+              let opt = document.createElement("option");
+              opt.value = item.product_id;
+              opt.textContent = `${item.product_name} (${item.product_id})`;
+              productSelect.appendChild(opt);
+           });
+});
+
+
+  // Trigger first load
+  storeSelect.dispatchEvent(new Event("change"));
+}
+
+document.getElementById("salesForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  let date = document.getElementById("salesDate").value;
+  let store = document.getElementById("salesStore").value;
+  let product = document.getElementById("salesProduct").value;
+  let quantity = document.getElementById("salesQuantity").value;
+  let price = document.getElementById("salesPrice").value;
+
+  let response = await fetch("/sales", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      date: date,
+      store_id: store,
+      product_id: product,
+      quantity: quantity,
+      unit_price: price
+    })
+  });
+
+  let result = await response.json();
+  alert(result.message);
+
+  if (result.success) {
+    location.reload();
+  }
+});
+
+// Load suppliers and products on page load
+loadSuppliersAndProducts();
+</script>
+
+ <script src="/static/js/app.js"></script>
+</body>
+</html>

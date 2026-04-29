@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Entry</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 Sales Entry</h1>
+    <nav>
+      <button class="btn" onclick="window.location.href='/'">← Back to Dashboard</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="forms">
+      <div class="card">
+        <h2>Record a New Sale</h2>
+        <form id="salesForm">
+          <div class="form-group">
+            <label for="salesDate">Date:</label>
+            <input type="date" id="salesDate" required>
+          </div>
+          <div class="form-group">
+            <label for="salesStore">Store:</label>
+            <select id="salesStore" required></select>
+          </div>
+          <div class="form-group">
+            <label for="salesProduct">Product:</label>
+            <select id="salesProduct" required></select>
+          </div>
+          <div class="form-group">
+            <label for="salesQuantity">Quantity Sold:</label>
+            <input type="number" id="salesQuantity" required min="1">
+          </div>
+          <div class="form-group">
+            <label for="salesPrice">Unit Price:</label>
+            <input type="number" step="0.01" id="salesPrice" required min="0.01">
+          </div>
+          <button type="submit" class="btn full-width">Record Sale</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+  
+  <script>
+    // Existing JavaScript code for loading data and form submission
+    async function loadSuppliersAndProducts() {
+      let response = await fetch("/api/inventory"); 
+      let inventory = await response.json();
+    
+      let storeSelect = document.getElementById("salesStore");
+      let productSelect = document.getElementById("salesProduct");
+      storeSelect.innerHTML = "";
+      productSelect.innerHTML = "";
+    
+      let stores = [...new Map(inventory.map(i => [i.supplier_id, i.supplier_name])).entries()];
+    
+      stores.forEach(([id, name]) => {
+        let opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = `${name} (${id})`;
+        storeSelect.appendChild(opt);
+      });
+    
+      storeSelect.addEventListener("change", () => {
+        let selectedStoreId = storeSelect.value;
+        productSelect.innerHTML = "";
+        inventory.filter(i => i.supplier_id === selectedStoreId)
+                .forEach(item => {
+                  let opt = document.createElement("option");
+                  opt.value = item.product_id;
+                  opt.textContent = `${item.product_name} (${item.product_id})`;
+                  productSelect.appendChild(opt);
+                });
+      });
+    
+      storeSelect.dispatchEvent(new Event("change"));
+    }
+    
+    // Load sales records into table
+    
+    
+    document.getElementById("salesForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+    
+      let date = document.getElementById("salesDate").value;
+      let store = document.getElementById("salesStore").value;
+      let product = document.getElementById("salesProduct").value;
+      let quantity = document.getElementById("salesQuantity").value;
+      let price = document.getElementById("salesPrice").value;
+    
+      let response = await fetch("/sales", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          date: date,
+          store_id: store,
+          product_id: product,
+          quantity: quantity,
+          unit_price: price
+        })
+      });
+    
+      let result = await response.json();
+      alert(result.message);
+    
+      if (result.success) {
+        await loadSalesRecords();
+      }
+    });
+    
+    // Load everything on page load
+    loadSuppliersAndProducts();
+    loadSalesRecords();
+    </script>
+    
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

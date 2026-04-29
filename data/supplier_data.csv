@@ -1,0 +1,51 @@
+supplier_id,supplier_name,product_id,lead_time_days,moq,unit_cost,contact_email
+S001,ABC Stationery,P001,5,50,80,abc@supply.com
+S001,ABC Stationery,P006,5,40,75,abc@supply.com
+S001,ABC Stationery,P007,6,60,30,abc@supply.com
+S001,ABC Stationery,P025,7,50,110,abc@supply.com
+S002,QuickPens Ltd,P002,7,100,120,quickpens@supply.com
+S002,QuickPens Ltd,P015,8,80,95,quickpens@supply.com
+S002,QuickPens Ltd,P029,6,60,70,quickpens@supply.com
+S003,TravelGear,P003,10,20,150,gear@supply.com
+S003,TravelGear,P014,12,30,140,gear@supply.com
+S003,TravelGear,P031,11,25,160,gear@supply.com
+S003,TravelGear,P033,9,40,180,gear@supply.com
+S004,CalcWorld,P004,6,30,200,calc@supply.com
+S004,CalcWorld,P019,8,25,250,calc@supply.com
+S004,CalcWorld,P043,9,20,350,calc@supply.com
+S004,CalcWorld,P044,9,20,400,calc@supply.com
+S004,CalcWorld,P045,12,15,2500,calc@supply.com
+S005,OfficeSupplies Inc,P005,5,50,90,office@supply.com
+S005,OfficeSupplies Inc,P008,6,200,25,office@supply.com
+S005,OfficeSupplies Inc,P016,7,100,45,office@supply.com
+S005,OfficeSupplies Inc,P018,8,150,20,office@supply.com
+S006,PaperMart,P017,9,100,250,papermart@supply.com
+S006,PaperMart,P023,7,120,40,papermart@supply.com
+S006,PaperMart,P024,6,150,35,papermart@supply.com
+S006,PaperMart,P039,10,200,50,papermart@supply.com
+S007,CreativeArts,P032,8,50,140,arts@supply.com
+S007,CreativeArts,P034,9,60,130,arts@supply.com
+S007,CreativeArts,P035,7,40,160,arts@supply.com
+S007,CreativeArts,P036,10,30,200,arts@supply.com
+S007,CreativeArts,P037,10,35,220,arts@supply.com
+S007,CreativeArts,P038,12,20,300,arts@supply.com
+S008,TechWorld,P009,6,10,600,tech@supply.com
+S008,TechWorld,P010,7,15,250,tech@supply.com
+S008,TechWorld,P046,8,20,700,tech@supply.com
+S008,TechWorld,P047,8,15,850,tech@supply.com
+S008,TechWorld,P048,12,10,3000,tech@supply.com
+S008,TechWorld,P049,10,20,900,tech@supply.com
+S008,TechWorld,P050,11,25,500,tech@supply.com
+S009,Essentials Hub,P011,5,80,35,essentials@supply.com
+S009,Essentials Hub,P012,6,60,55,essentials@supply.com
+S009,Essentials Hub,P013,6,100,25,essentials@supply.com
+S009,Essentials Hub,P020,7,30,120,essentials@supply.com
+S009,Essentials Hub,P021,7,150,20,essentials@supply.com
+S009,Essentials Hub,P022,7,50,70,essentials@supply.com
+S009,Essentials Hub,P026,8,40,130,essentials@supply.com
+S009,Essentials Hub,P027,9,200,10,essentials@supply.com
+S009,Essentials Hub,P028,9,200,15,essentials@supply.com
+S009,Essentials Hub,P030,7,100,20,essentials@supply.com
+S009,Essentials Hub,P040,10,150,45,essentials@supply.com
+S009,Essentials Hub,P041,9,120,55,essentials@supply.com
+S009,Essentials Hub,P042,11,50,100,essentials@supply.com

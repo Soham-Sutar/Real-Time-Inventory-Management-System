@@ -1,0 +1,191 @@
+.btn {
+  background-color: #4CAF50; /* Green */
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 14px;
+  margin: 6px 4px;
+  cursor: pointer;
+  border-radius: 6px;
+  
+  transition: background-color 0.2s ease-in-out;
+}
+
+.btn:hover {
+  background-color: #45a049;
+}
+
+
+
+:root {
+  --bg: #0b1220;
+  --card: #121a2b;
+  --text: #e6e8ee;
+  --muted: #9aa3b2;
+  --ok: #2e7d32;
+  --low: #c62828;
+  --accent: #4f46e5;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  position: fixed; /* This is the key property */
+  top: 0;          /* Aligns the header to the top of the viewport */
+  width: 100%;     /* Makes the header span the full width of the viewport */
+  
+  padding: 20px 24px;
+  border-bottom: 1px solid #1f2a44;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg); /* Add background color to prevent content from showing through */
+  z-index: 1000;         /* Ensures the header stays on top of other content */
+}
+header h1 { 
+  margin: 0; 
+  font-weight: 700; 
+  letter-spacing: 0.2px; 
+}
+
+main {
+  padding: 20px;
+  /* Add a top margin to prevent content from being hidden under the fixed header */
+  margin-top: 80px; 
+  
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.kpi-label { color: var(--muted); font-size: 14px; }
+.kpi-value { font-size: 28px; font-weight: 700; margin-top: 6px; }
+
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+thead th {
+  text-align: left;
+  color: var(--muted);
+  padding: 10px 8px;
+  border-bottom: 1px solid #233050;
+}
+tbody td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #1f2a44;
+}
+
+.status-ok { color: var(--ok); font-weight: 700; }
+.status-low { color: var(--low); font-weight: 700; }
+
+footer {
+  padding: 16px 24px;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px solid #1f2a44;
+}
+
+@media (max-width: 1000px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .charts { grid-template-columns: 1fr; }
+  .tables { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+
+
+
+
+
+/* Add to styles.css */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* Add to your existing styles.css file */
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #233050;
+  background: #1f2a44;
+  color: var(--text);
+  font-size: 16px;
+
+  /* --- New styles for select --- */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23e6e8ee"><polygon points="0,0 10,0 5,8"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 8px;
+  padding-right: 30px; /* Add padding to prevent text from overlapping the arrow */
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-group select option {
+  background: var(--card); /* The background of the dropdown options */
+  color: var(--text);
+}
+
+.btn.full-width {
+  width: 100%;
+}

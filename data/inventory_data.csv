@@ -1,0 +1,51 @@
+product_id,product_name,stock_on_hand,stock_in_transit,stock_reserved,reorder_level
+P001,Notebook,145,10,5,100
+P002,Pen,150,20,10,120
+P003,Pencil,299,50,25,200
+P004,Eraser,180,15,8,150
+P005,Marker,120,25,12,100
+P006,Highlighter,140,30,15,110
+P007,Stapler,60,10,5,50
+P008,Staples Pack,475,60,40,400
+P009,Whiteboard,25,5,2,20
+P010,Board Duster,38,8,3,35
+P011,Glue Stick,200,25,15,150
+P012,Scissors,70,12,6,60
+P013,Scale,220,30,20,180
+P014,Compass,90,10,7,70
+P015,Protractor,150,20,10,130
+P016,File Folder,300,40,25,250
+P017,Paper Ream A4,400,80,50,350
+P018,Envelope,350,40,30,300
+P019,Calculator,45,8,4,40
+P020,Punching Machine,30,5,2,25
+P021,Tape Roll,210,30,15,180
+P022,Tape Dispenser,75,12,5,60
+P023,Sticky Notes,280,35,20,240
+P024,Index Cards,250,40,25,220
+P025,Diary,100,15,10,90
+P026,Planner,35,12,8,70
+P027,Paper Clips,500,70,40,400
+P028,Binder Clips,450,60,35,380
+P029,Correction Pen,120,20,12,100
+P030,Sharpener,200,25,15,170
+P031,Geometry Box,60,10,5,50
+P032,Drawing Book,140,20,12,120
+P033,Sketch Pens,180,30,15,150
+P034,Crayons Pack,220,35,18,180
+P035,Paint Brush Set,90,15,8,80
+P036,Acrylic Colors,70,12,6,60
+P037,Poster Colors,100,15,7,90
+P038,Canvas Board,40,6,3,35
+P039,Chart Paper,300,50,25,250
+P040,Project File,220,35,20,180
+P041,Lamination Sheets,260,40,30,220
+P042,CD/DVD Pack,80,10,5,70
+P043,USB Drive 16GB,60,8,4,50
+P044,USB Drive 32GB,55,7,3,45
+P045,External HDD 1TB,25,5,2,20
+P046,Mouse,75,12,6,65
+P047,Keyboard,49,8,4,40
+P048,Monitor,30,6,3,25
+P049,Printer Cartridge,45,8,5,40
+P050,Ink Bottle,100,15,8,90
