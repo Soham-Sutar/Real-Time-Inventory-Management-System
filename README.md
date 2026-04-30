@@ -1,51 +1,174 @@
-# Real-Time Inventory Dashboard (Flask + HTML/CSS/JS)
+# 📊 Smart Sales & Inventory Management System
 
-A simple, hackathon-ready web app that reads CSVs, exposes JSON APIs with Flask, and shows a clean dashboard (KPIs, charts, inventory health, reorder suggestions) with pure HTML/CSS/JS.
+A Flask-based web application designed to manage and analyze **sales, inventory, and supplier data** efficiently. This project provides APIs and a simple frontend interface to track stock, monitor sales, and generate insights.
 
-## 1) Project structure
+---
+
+## 🚀 Features
+
+- 📦 Inventory Management  
+- 💰 Sales Tracking  
+- 📈 Data Analysis via APIs  
+- 🧾 CSV-based Data Storage  
+- 🌐 Web Interface using Flask Templates  
+- 🔄 Real-time Data Fetching (API endpoints)  
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend:** Python (Flask)  
+- **Frontend:** HTML, CSS (Jinja Templates)  
+- **Database:** CSV Files (Lightweight storage)  
+
+### Libraries Used:
+- pandas  
+- Flask  
+
+---
+
+## 📂 Project Structure
+
 ```
-inventory_webapp/
-├── app.py
-├── requirements.txt
-├── data/
-│   ├── sales_data.csv
+project/
+│── app.py                  # Main Flask application
+│── requirements.txt       # Python dependencies
+│── sales_inventory.csv    # Sample sales data
+│── data/                  # Data storage folder
 │   ├── inventory_data.csv
+│   ├── sales_data.csv
 │   └── supplier_data.csv
-├── templates/
-│   └── index.html
-└── static/
-    ├── css/styles.css
-    └── js/app.js
+│
+├── templates/             # HTML templates
+│   ├── index.html
+│   └── sales_entry.html
+│
+└── static/                # CSS/JS (if present)
 ```
 
-## 2) Setup (one-time)
-```bash
-# (Recommended) Create and activate a virtual environment
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+---
 
-# Install dependencies
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/your-repo-name.git
+cd your-repo-name
+```
+
+### 2. Create a virtual environment (recommended)
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+- **Windows**
+```bash
+venv\Scripts\activate
+```
+
+- **Mac/Linux**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-## 3) Run the app
+### 4. Run the application
+
 ```bash
-# From the inventory_webapp/ folder
 python app.py
-# Flask will start on http://127.0.0.1:5000
 ```
 
-Open the URL in a browser to see the dashboard.
+### 5. Open in browser
 
-## 4) Update data
-Replace the CSVs in `data/` with your own, keeping the same column names:
-- `sales_data.csv`: date, store_id, product_id, quantity, unit_price
-- `inventory_data.csv`: product_id, product_name, stock_on_hand, stock_in_transit, stock_reserved, reorder_level
-- `supplier_data.csv`: supplier_id, supplier_name, product_id, lead_time_days, moq, unit_cost, contact_email
+```
+http://127.0.0.1:5000/
+```
 
-## 5) Notes
-- All logic runs server-side in Python (Flask + pandas).
-- Frontend is plain HTML/CSS/JS; charts via Chart.js CDN.
-- Reorder suggestions currently use supplier MOQ when stock is below the reorder level. You can extend this with EOQ/forecast logic.
+---
+
+## 🔌 API Endpoints
+
+### 📊 Get Sales Data
+
+```
+GET /api/sales
+```
+
+Returns sales records from CSV.
+
+---
+
+### 📈 Get Summary Data
+
+```
+GET /api/summary
+```
+
+Returns aggregated insights such as totals and metrics.
+
+---
+
+## 🧠 Key Functionalities
+
+- Reads and processes CSV data using **pandas**  
+- Computes available inventory dynamically:
+
+```
+Available Stock = Stock on Hand + In Transit - Reserved
+```
+
+- Provides structured JSON responses for frontend or external use  
+
+---
+
+## 📌 Use Cases
+
+- Small business inventory tracking  
+- Sales data analysis  
+- Academic / mini projects  
+- Backend API practice with Flask  
+
+---
+
+## ⚠️ Limitations
+
+- Uses CSV instead of a database (not suitable for large-scale applications)  
+- Basic UI (can be improved)  
+- No authentication system  
+
+---
+
+## 🔮 Future Improvements
+
+- Integrate database (MySQL / MongoDB)  
+- Add authentication & user roles  
+- Improve UI/UX with modern frontend frameworks  
+- Add dashboards and charts  
+- Deploy on cloud platforms (Render / AWS / Heroku)  
+
+---
+
+## 👨‍💻 Author
+
+**Soham Sutar**
+
+---
+
+## 📜 License
+
+This project is open-source and available under the MIT License.
+
+---
+
+## ⭐ Support
+
+If you found this project helpful, consider giving it a ⭐ on GitHub!
